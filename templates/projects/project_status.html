@@ -1,0 +1,298 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  {% if ui_lang == 'ru' %}Генерация бизнес-плана{% else %}Business Plan Generation{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="page">
+  <div class="card card--form" style="max-width: 760px; margin: 0 auto;">
+
+    <h1 class="page__title" style="text-align: center; margin-bottom: 0.5rem;">
+      {% if ui_lang == 'ru' %}Создаём ваш бизнес-план{% else %}Creating your business plan{% endif %}
+    </h1>
+
+    <p class="muted" style="text-align: center; font-size: 1.1rem;">
+      {{ project.title }}
+    </p>
+
+    <div class="progress-steps" id="progressSteps">
+      <div class="step" data-step="1">
+        <div class="step-circle" id="step1">1</div>
+        <div class="step-label">
+          {% if ui_lang == 'ru' %}Подготовка{% else %}Preparing{% endif %}
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <div class="step-circle" id="step2">2</div>
+        <div class="step-label">
+          {% if ui_lang == 'ru' %}Генерация текста{% else %}Generating text{% endif %}
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <div class="step-circle" id="step3">3</div>
+        <div class="step-label">
+          {% if ui_lang == 'ru' %}Финансовая модель{% else %}Financial model{% endif %}
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <div class="step-circle" id="step4">4</div>
+        <div class="step-label">
+          {% if ui_lang == 'ru' %}Создание PDF{% else %}Creating PDF{% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="status-text" id="statusText">
+      {% if ui_lang == 'ru' %}Подготовка данных...{% else %}Preparing data...{% endif %}
+    </div>
+
+    <div class="errorBox mt24" id="errorBox" style="display:none;">
+      <div class="errorBox__title">{% if ui_lang == 'ru' %}Ошибка{% else %}Error{% endif %}</div>
+      <div class="errorBox__text" id="errorText"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const currentLang = "{{ ui_lang }}";
+  const projectId = "{{ project.id }}";
+
+  const fill = document.getElementById("progressFill");
+  const statusText = document.getElementById("statusText");
+  const errorBox = document.getElementById("errorBox");
+  const errorText = document.getElementById("errorText");
+
+  const stepTexts = {
+    ru: {
+      pending: "Подготовка данных...",
+      generating1: "Подготовка",
+      generating2: "Генерация текста",
+      generating3: "Финансовая модель",
+      generating4: "Создание PDF",
+      completed: "Готово. Открываем результат...",
+      failed: "Ошибка генерации",
+      unknown: "Обновление статуса..."
+    },
+    en: {
+      pending: "Preparing data...",
+      generating1: "Preparing",
+      generating2: "Generating text",
+      generating3: "Financial model",
+      generating4: "Creating PDF",
+      completed: "Done. Opening result...",
+      failed: "Generation failed",
+      unknown: "Updating status..."
+    }
+  };
+
+  const t = currentLang === "ru" ? stepTexts.ru : stepTexts.en;
+
+  let currentStep = 1;
+  let isFinished = false;
+
+  function paintSteps(step) {
+    for (let i = 1; i <= 4; i++) {
+      const circle = document.getElementById(`step${i}`);
+      if (!circle) continue;
+
+      circle.style.animation = "none";
+
+      if (i < step) {
+        circle.style.background = "#10b981";
+        circle.style.color = "#fff";
+      } else if (i === step) {
+        circle.style.background = "#4f46e5";
+        circle.style.color = "#fff";
+        circle.style.animation = "pulse 2s infinite";
+      } else {
+        circle.style.background = "#f3f4f6";
+        circle.style.color = "#6b7280";
+      }
+    }
+  }
+
+  function setProgress(step) {
+    currentStep = Math.max(1, Math.min(4, step));
+    const progressPercentMap = {
+      1: 15,
+      2: 40,
+      3: 65,
+      4: 90
+    };
+
+    fill.style.width = `${progressPercentMap[currentStep]}%`;
+    paintSteps(currentStep);
+
+    if (currentStep === 1) statusText.textContent = t.generating1;
+    if (currentStep === 2) statusText.textContent = t.generating2;
+    if (currentStep === 3) statusText.textContent = t.generating3;
+    if (currentStep === 4) statusText.textContent = t.generating4;
+  }
+
+  function showError(message) {
+    statusText.textContent = t.failed;
+    if (errorBox) errorBox.style.display = "block";
+    if (errorText) errorText.textContent = message || "Unknown error";
+  }
+
+  async function fetchStatus() {
+    if (isFinished) return;
+
+    try {
+      const response = await fetch(`/projects/${projectId}/api/status/`, {
+        method: "GET",
+        headers: {
+          "X-Requested-With": "XMLHttpRequest"
+        }
+      });
+
+      if (!response.ok) {
+        console.error("Status API HTTP error:", response.status);
+        setTimeout(fetchStatus, 2000);
+        return;
+      }
+
+      const data = await response.json();
+      console.log("Status response:", data);
+
+      if (data.status === "completed" && data.result_version_id) {
+        isFinished = true;
+        fill.style.width = "100%";
+        paintSteps(4);
+        statusText.textContent = t.completed;
+        setTimeout(() => {
+          window.location.href = `/projects/${projectId}/versions/${data.result_version_id}/`;
+        }, 600);
+        return;
+      }
+
+      if (data.status === "failed") {
+        isFinished = true;
+        showError(data.error || "Generation failed");
+        return;
+      }
+
+      if (data.status === "pending") {
+        fill.style.width = "10%";
+        paintSteps(1);
+        statusText.textContent = t.pending;
+      } else if (data.status === "generating") {
+        if (currentStep < 4) {
+          setProgress(currentStep + 1);
+        } else {
+          setProgress(4);
+        }
+      } else {
+        statusText.textContent = t.unknown;
+      }
+
+      setTimeout(fetchStatus, 1800);
+    } catch (error) {
+      console.error("Status fetch error:", error);
+      setTimeout(fetchStatus, 2500);
+    }
+  }
+
+  paintSteps(1);
+  fill.style.width = "10%";
+  statusText.textContent = t.pending;
+
+  fetchStatus();
+});
+</script>
+
+<style>
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  margin: 2rem 0 1.5rem;
+  position: relative;
+}
+
+.progress-steps::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #e5e7eb;
+  z-index: 1;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.step-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.4s ease;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.step-label {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #6b7280;
+  text-align: center;
+  max-width: 85px;
+}
+
+.progress-bar-container {
+  margin: 1.5rem 0;
+}
+
+.progress-bar {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4f46e5, #6366f1);
+  width: 10%;
+  transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 12px rgba(79, 70, 229, 0.5);
+}
+
+.status-text {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #374151;
+  margin-top: 0.75rem;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="{{ version.language }}">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @page {
+        margin: 18mm;
+      }
+      body {
+        font-family: "DejaVu Sans", Arial, sans-serif;
+        color: #0f172a;
+        line-height: 1.4;
+        font-size: 12pt;
+      }
+      h1 {
+        font-size: 20pt;
+        margin: 0 0 6mm 0;
+      }
+      .meta {
+        margin-bottom: 10mm;
+        color: #4b5563;
+        font-size: 10pt;
+      }
+      h2 {
+        font-size: 14pt;
+        margin-top: 8mm;
+        margin-bottom: 3mm;
+        border-top: 1px solid #e5e7eb;
+        padding-top: 4mm;
+      }
+      .section {
+        white-space: pre-wrap;
+      }
+      .summary {
+        display: flex;
+        gap: 10mm;
+        flex-wrap: wrap;
+        margin-bottom: 8mm;
+      }
+      .metric {
+        width: 45%;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 4mm;
+      }
+      .metric .label {
+        color: #6b7280;
+        font-size: 10pt;
+        margin-bottom: 2mm;
+        font-weight: 700;
+      }
+      .metric .value {
+        font-size: 12pt;
+        font-weight: 900;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>
+      {{ project.title }} — {% if version.language == 'ru' %}Бизнес-план{% else %}Business Plan{% endif %}
+    </h1>
+    <div class="meta">
+      Version: v{{ version.version_number }}<br />
+      Status: {{ version.status }}<br />
+      Language: {{ version.language|upper }}<br />
+      Created: {{ version.created_at|date:"Y-m-d H:i" }}
+    </div>
+
+    <div class="summary">
+      <div class="metric">
+        <div class="label">{% if version.language == 'ru' %}Стартовый бюджет{% else %}Startup Budget{% endif %}</div>
+        <div class="value">{{ financial_model.startup_budget }}</div>
+      </div>
+      <div class="metric">
+        <div class="label">{% if version.language == 'ru' %}Ежемесячные расходы{% else %}Monthly Expenses{% endif %}</div>
+        <div class="value">{{ financial_model.expected_monthly_expenses }}</div>
+      </div>
+      <div class="metric">
+        <div class="label">
+          {% if version.language == 'ru' %}Ожидаемая выручка в месяц{% else %}Expected Monthly Revenue{% endif %}
+        </div>
+        <div class="value">{{ financial_model.estimated_monthly_revenue }}</div>
+      </div>
+      <div class="metric">
+        <div class="label">{% if version.language == 'ru' %}Валовая маржа{% else %}Gross Margin{% endif %}</div>
+        <div class="value">{{ financial_model.gross_margin_percent }}%</div>
+      </div>
+    </div>
+
+    <h2>{% if version.language == 'ru' %}Краткое резюме{% else %}Executive Summary{% endif %}</h2>
+    <div class="section">{{ business_plan.executive_summary }}</div>
+
+    <h2>{% if version.language == 'ru' %}Анализ рынка{% else %}Market Analysis{% endif %}</h2>
+    <div class="section">{{ business_plan.market_analysis }}</div>
+
+    <h2>
+      {% if version.language == 'ru' %}Описание продукта/услуги{% else %}Product/Service Description{% endif %}
+    </h2>
+    <div class="section">{{ business_plan.product_service_description }}</div>
+
+    <h2>{% if version.language == 'ru' %}Маркетинговая стратегия{% else %}Marketing Strategy{% endif %}</h2>
+    <div class="section">{{ business_plan.marketing_strategy }}</div>
+
+    <h2>{% if version.language == 'ru' %}Операционный план{% else %}Operations Plan{% endif %}</h2>
+    <div class="section">{{ business_plan.operations_plan }}</div>
+
+    <h2>{% if version.language == 'ru' %}Финансовый план{% else %}Financial Plan{% endif %}</h2>
+    <div class="section">{{ business_plan.financial_plan }}</div>
+
+    <h2>{% if version.language == 'ru' %}Анализ рисков{% else %}Risk Analysis{% endif %}</h2>
+    <div class="section">{{ business_plan.risk_analysis }}</div>
+
+    <h2>{% if version.language == 'ru' %}Заключение{% else %}Conclusion{% endif %}</h2>
+    <div class="section">{{ business_plan.conclusion }}</div>
+  </body>
+</html>
+

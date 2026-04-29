@@ -1,0 +1,192 @@
+# Russian translations for AI Business Plan Generator.
+# Copyright (C) AI Business Plan Generator
+# This file is distributed under the same license as the project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: AI Business Plan Generator\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-29 12:00+0000\n"
+"PO-Revision-Date: 2026-03-29 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "English"
+msgstr "Английский"
+
+msgid "Russian"
+msgstr "Русский"
+
+msgid "AI Business Plan Generator"
+msgstr "Генератор бизнес-планов с ИИ"
+
+msgid "Business planning workspace"
+msgstr "Рабочее пространство для бизнес-планирования"
+
+msgid "Turn your idea into a clear, investor-ready business plan"
+msgstr "Превратите идею в чёткий бизнес-план, готовый для инвесторов"
+
+msgid ""
+"Answer a guided questionnaire and get a structured business plan with "
+"financial estimates you can refine, share, and export—without juggling "
+"documents across tools."
+msgstr ""
+"Ответьте на вопросы анкеты и получите структурированный бизнес-план с "
+"финансовыми оценками — его можно дорабатывать, делиться и экспортировать, "
+"не распыляя документы по разным инструментам."
+
+msgid "Create a plan"
+msgstr "Создать план"
+
+msgid "View projects"
+msgstr "Мои проекты"
+
+msgid "Log in"
+msgstr "Войти"
+
+msgid "Fast setup"
+msgstr "Быстрый старт"
+
+msgid "Structured output"
+msgstr "Структурированный результат"
+
+msgid "PDF export"
+msgstr "Экспорт в PDF"
+
+msgid "Your business plan"
+msgstr "Ваш бизнес-план"
+
+msgid "Ready to export"
+msgstr "Готово к экспорту"
+
+msgid "How it works"
+msgstr "Как это работает"
+
+msgid "Describe your idea"
+msgstr "Опишите идею"
+
+msgid ""
+"Share what you are building, who it is for, and how you plan to grow—using "
+"one simple flow."
+msgstr ""
+"Расскажите, что вы создаёте, для кого это и как планируете расти — в одном "
+"простом сценарии."
+
+msgid "Generate your plan"
+msgstr "Сгенерируйте план"
+
+msgid ""
+"Receive a structured plan with clear sections you can revisit and update as "
+"your idea evolves."
+msgstr ""
+"Получите структурированный план с понятными разделами, которые можно "
+"обновлять по мере развития идеи."
+
+msgid "Save and export"
+msgstr "Сохранение и экспорт"
+
+msgid ""
+"Keep versions in one workspace and export a polished PDF when you are ready "
+"to share."
+msgstr ""
+"Храните версии в одном месте и экспортируйте аккуратный PDF, когда будете "
+"готовы поделиться."
+
+msgid "What you get"
+msgstr "Что вы получаете"
+
+msgid ""
+"Everything you need to move from idea to a coherent plan you can act on and "
+"present with confidence."
+msgstr ""
+"Всё необходимое, чтобы перейти от идеи к цельному плану, которому можно "
+"доверять и который удобно показывать."
+
+msgid "Structured business plan"
+msgstr "Структурированный бизнес-план"
+
+msgid ""
+"Executive summary, market view, offer, operations, risks, and more—"
+"organized so readers can scan and understand quickly."
+msgstr ""
+"Краткое резюме, обзор рынка, предложение, операции, риски и другое — в "
+"логичной структуре, которую легко читать и обсуждать."
+
+msgid "Basic financial view"
+msgstr "Базовый финансовый обзор"
+
+msgid ""
+"Simple estimates for budget, costs, and revenue so your plan feels grounded—"
+"not just narrative."
+msgstr ""
+"Простые оценки бюджета, затрат и выручки, чтобы план опирался на цифры, а не "
+"только на текст."
+
+msgid "Project history"
+msgstr "История проекта"
+
+msgid ""
+"Track iterations over time so you can compare versions and pick the best "
+"direction forward."
+msgstr ""
+"Отслеживайте итерации во времени, сравнивайте версии и выбирайте лучшее "
+"направление."
+
+msgid "Who it is for"
+msgstr "Кому подойдёт"
+
+msgid ""
+"Whether you are launching something new or refining what you already run, "
+"this workspace helps you stay organized."
+msgstr ""
+"Запускаете ли вы что-то новое или развиваете текущий бизнес — это "
+"пространство помогает держать всё в порядке."
+
+msgid "Founders"
+msgstr "Основатели"
+
+msgid ""
+"Clarify your story, align your team, and prepare materials for partners "
+"without starting from a blank page every time."
+msgstr ""
+"Сформулируйте историю, синхронизируйте команду и готовьте материалы для "
+"партнёров без бесконечных черновиков с нуля."
+
+msgid "Students"
+msgstr "Студенты"
+
+msgid ""
+"Turn coursework and concepts into a professional document that reads like a "
+"real business case."
+msgstr ""
+"Превратите учебные задания и концепции в документ уровня реального бизнес-"
+"кейса."
+
+msgid "Small businesses"
+msgstr "Малый бизнес"
+
+msgid ""
+"Document where you are headed next—pricing, positioning, and priorities—in "
+"one place you can revisit quarterly."
+msgstr ""
+"Зафиксируйте, куда вы движетесь дальше — ценообразование, позиционирование и "
+"приоритеты — в одном месте, к которому можно возвращаться каждый квартал."
+
+msgid "Start building your first business plan"
+msgstr "Начните создавать свой первый бизнес-план"
+
+msgid ""
+"Create a project, generate a plan, and keep everything in one workspace—"
+"ready to share when you are."
+msgstr ""
+"Создайте проект, сгенерируйте план и держите всё в одном рабочем пространстве "
+"— готовом к показу, когда вы будете готовы."
+
+msgid "Get started"
+msgstr "Начать"

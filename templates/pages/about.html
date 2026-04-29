@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  {% if ui_lang == 'ru' %}О платформе | AI Business Plan Generator{% else %}About | AI Business Plan Generator{% endif %}
+{% endblock %}
+
+{% block content %}
+  <div class="page">
+    <div class="page__header">
+      <h1 class="page__title">
+        {% if ui_lang == 'ru' %}О платформе{% else %}About the platform{% endif %}
+      </h1>
+      <p class="muted">
+        {% if ui_lang == 'ru' %}Чистый MVP для основателей, которым нужна ясность быстро.{% else %}A clean MVP built for founders who want clarity fast.{% endif %}
+      </p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card__title">{% if ui_lang == 'ru' %}Кому подходит{% else %}Who it is for{% endif %}</div>
+        <p class="muted">
+          {% if ui_lang == 'ru' %}
+            Стартапы, студенты, владельцы малого бизнеса и ранние предприниматели, которым нужен практичный план следующих шагов.
+          {% else %}
+            Startups, students, small business owners, and early entrepreneurs who need a practical plan for their next steps.
+          {% endif %}
+        </p>
+      </div>
+      <div class="card">
+        <div class="card__title">{% if ui_lang == 'ru' %}Какую проблему решает{% else %}What problem it solves{% endif %}</div>
+        <p class="muted">
+          {% if ui_lang == 'ru' %}
+            Превращает идею в структурированный бизнес-план и базовую финансовую модель — без долгих исследований и таблиц.
+          {% else %}
+            Turning an idea into a structured business plan and a basic financial model — without lengthy research or spreadsheets.
+          {% endif %}
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__title">
+        {% if ui_lang == 'ru' %}Без чата. Только генерация.{% else %}No chat. Just generation.{% endif %}
+      </div>
+      <p class="muted">
+        {% if ui_lang == 'ru' %}
+          Вам не нужно общаться с AI. Вводите информацию один раз — генерация идёт в фоне, а затем вы можете посмотреть версии и скачать PDF.
+        {% else %}
+          You don’t talk to the AI. You enter the business information once, we generate in the background, then you can view versions and download as PDF.
+        {% endif %}
+      </p>
+    </div>
+  </div>
+{% endblock %}
+

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  {% if ui_lang == 'ru' %}Регистрация | AI Business Plan Generator{% else %}Sign Up | AI Business Plan Generator{% endif %}
+{% endblock %}
+
+{% block content %}
+  <div class="auth">
+    <div class="auth__card">
+      <h1 class="auth__title">
+        {% if ui_lang == 'ru' %}Создать аккаунт{% else %}Create account{% endif %}
+      </h1>
+      <p class="muted">
+        {% if ui_lang == 'ru' %}Начните генерировать бизнес-планы в фоне.{% else %}Start generating business plans in the background.{% endif %}
+      </p>
+
+      <form method="post" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn--primary" type="submit">
+          {% if ui_lang == 'ru' %}Регистрация{% else %}Sign Up{% endif %}
+        </button>
+      </form>
+
+      <div class="muted auth__note">
+        {% if ui_lang == 'ru' %}Регистрируясь, вы соглашаетесь на генерацию бизнес-планов для ваших проектов.{% else %}By signing up you agree to generate business plans for your projects.{% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

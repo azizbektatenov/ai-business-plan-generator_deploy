@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  {% if ui_lang == 'ru' %}Дашборд | AI Business Plan Generator{% else %}Dashboard | AI Business Plan Generator{% endif %}
+{% endblock %}
+
+{% block content %}
+  <div class="page page--dashboard">
+    <header class="page__header">
+      <h1 class="page__title">
+        {% if ui_lang == 'ru' %}Добро пожаловать, {{ request.user.username }}{% else %}Welcome, {{ request.user.username }}{% endif %}
+      </h1>
+      <p class="muted">
+        {% if ui_lang == 'ru' %}Создайте новый бизнес-план и сгенерируйте его в фоне.{% else %}Create a new business plan and generate it in the background.{% endif %}
+      </p>
+      <div class="page__actions">
+        <a class="btn btn--primary btn--lg" href="{% url 'create_new_plan' %}">
+          {% if ui_lang == 'ru' %}Создать новый план{% else %}Create New Plan{% endif %}
+        </a>
+      </div>
+    </header>
+
+    <section class="dashboardStats" aria-label="{% if ui_lang == 'ru' %}Сводка{% else %}Summary{% endif %}">
+      <div class="summary">
+        <div class="summaryCard">
+          <div class="summaryCard__label">
+            {% if ui_lang == 'ru' %}Всего проектов{% else %}Total Projects{% endif %}
+          </div>
+          <div class="summaryCard__value">{{ total_projects }}</div>
+        </div>
+        <div class="summaryCard">
+          <div class="summaryCard__label">
+            {% if ui_lang == 'ru' %}Завершено{% else %}Completed{% endif %}
+          </div>
+          <div class="summaryCard__value summaryCard__value--ok">{{ completed_count }}</div>
+        </div>
+        <div class="summaryCard">
+          <div class="summaryCard__label">
+            {% if ui_lang == 'ru' %}Генерируется{% else %}Generating{% endif %}
+          </div>
+          <div class="summaryCard__value summaryCard__value--warn">{{ generating_count }}</div>
+        </div>
+        <div class="summaryCard">
+          <div class="summaryCard__label">
+            {% if ui_lang == 'ru' %}Ошибка{% else %}Failed{% endif %}
+          </div>
+          <div class="summaryCard__value summaryCard__value--bad">{{ failed_count }}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="recentProjects" aria-label="{% if ui_lang == 'ru' %}Проекты{% else %}Projects{% endif %}">
+      <h2 class="subTitle">
+        {% if ui_lang == 'ru' %}Последние проекты{% else %}Recent projects{% endif %}
+      </h2>
+      <div class="projectsGrid">
+        {% for project in recent_projects %}
+          {% with latest=project.get_latest_version %}
+            <article class="card card--project">
+              <div class="cardTop">
+                <div>
+                  <div class="card__title">{{ project.title }}</div>
+                  <div class="muted small">{{ project.short_description|truncatechars:120 }}</div>
+                </div>
+                <div class="status status--{{ project.status }}">
+                  {% if ui_lang == 'ru' %}
+                    {% if project.status == 'pending' %}В ожидании{% elif project.status == 'generating' %}Генерируется{% elif project.status == 'completed' %}Завершено{% else %}Ошибка{% endif %}
+                  {% else %}
+                    {{ project.status|capfirst }}
+                  {% endif %}
+                </div>
+              </div>
+              <div class="metaRow">
+                <div class="metaItem">
+                  {% if ui_lang == 'ru' %}Дата{% else %}Date{% endif %}: {{ project.created_at|date:"Y-m-d" }}
+                </div>
+                <div class="metaItem">
+                  {% if ui_lang == 'ru' %}Язык{% else %}Language{% endif %}: {{ project.language|upper }}
+                </div>
+              </div>
+
+              <div class="cardActions">
+                <a class="btn btn--ghost" href="{% url 'my_projects' %}">
+                  {% if ui_lang == 'ru' %}Все проекты{% else %}View all{% endif %}
+                </a>
+
+                {% if latest and latest.status == 'completed' %}
+                  <a class="btn btn--primary" href="{% url 'project_result' project.id latest.id %}">
+                    {% if ui_lang == 'ru' %}Открыть{% else %}Open{% endif %}
+                  </a>
+                  <a class="btn btn--secondary" href="{% url 'download_pdf' project.id latest.id %}">
+                    {% if ui_lang == 'ru' %}Скачать PDF{% else %}Download PDF{% endif %}
+                  </a>
+                {% else %}
+                  <a class="btn btn--primary" href="{% url 'generation_status' project.id %}">
+                    {% if ui_lang == 'ru' %}Открыть статус{% else %}Open{% endif %}
+                  </a>
+                {% endif %}
+              </div>
+            </article>
+          {% endwith %}
+        {% empty %}
+          <p class="muted">
+            {% if ui_lang == 'ru' %}Пока нет проектов.{% else %}No projects yet.{% endif %}
+          </p>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+{% endblock %}

@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  {% if ui_lang == 'ru' %}Создать новый план | AI Business Plan Generator{% else %}Create New Plan | AI Business Plan Generator{% endif %}
+{% endblock %}
+
+{% block content %}
+  <div class="page page--create">
+    <header class="page__header">
+      <h1 class="page__title">
+        {% if ui_lang == 'ru' %}Создать новый план{% else %}Create New Plan{% endif %}
+      </h1>
+      <p class="muted">
+        {% if ui_lang == 'ru' %}
+          Заполните форму, и система автоматически определит язык, сохранит данные и запустит генерацию бизнес-плана
+        {% else %}
+          Fill in the form and the system will detect the language, save your data, and generate a business plan
+        {% endif %}
+      </p>
+    </header>
+
+    <div class="card card--form">
+      <div class="formHero">
+        <div class="formHero__badge">
+          {% if ui_lang == 'ru' %}AI-помощник для бизнес-планирования{% else %}AI business planning assistant{% endif %}
+        </div>
+
+        <h2 class="formHero__title">
+          {% if ui_lang == 'ru' %}
+            Опишите идею, рынок и финансовые параметры
+          {% else %}
+            Describe your idea, market, and financial parameters
+          {% endif %}
+        </h2>
+
+        <p class="formHero__text">
+          {% if ui_lang == 'ru' %}
+            Чем подробнее исходные данные, тем качественнее получится готовый бизнес-план и финансовая модель
+          {% else %}
+            The more detailed your inputs are, the better your final business plan and financial model will be
+          {% endif %}
+        </p>
+      </div>
+
+      <form method="post" class="formGrid formGrid--main">
+        {% csrf_token %}
+
+        <section class="formSection">
+          <div class="formSection__header">
+            <h3 class="formSection__title">
+              {% if ui_lang == 'ru' %}Общая информация{% else %}General Information{% endif %}
+            </h3>
+            <p class="formSection__hint">
+              {% if ui_lang == 'ru' %}
+                Базовые сведения о проекте и его направлении
+              {% else %}
+                Basic information about your project and direction
+              {% endif %}
+            </p>
+          </div>
+
+          <div class="formGrid formGrid--nested">
+            <div class="field">
+              <label class="label">
+                {% if ui_lang == 'ru' %}Название бизнеса{% else %}Business Name{% endif %}
+              </label>
+              {{ form.business_name }}
+              <p class="field__hint">
+                {% if ui_lang == 'ru' %}
+                  Необязательно. Если не указать, система подставит рабочее название автоматически
+                {% else %}
+                  Optional. If left empty, the system will generate a working title automatically
+                {% endif %}
+              </p>
+            </div>
+
+            <div class="field field--full">
+              <label class="label">
+                {% if ui_lang == 'ru' %}Идея бизнеса{% else %}Business Idea{% endif %}
+              </label>
+              {{ form.business_idea }}
+              <p class="field__hint">
+                {% if ui_lang == 'ru' %}
+                  Кратко опишите, что именно вы хотите запустить, для кого и какую проблему решает ваш продукт
+                {% else %}
+                  Briefly describe what you want to launch, for whom, and what problem your product solves
+                {% endif %}
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="label">
+                {% if ui_lang == 'ru' %}Отрасль{% else %}Industry{% endif %}
+              </label>
+              {{ form.industry }}
+            </div>
+
+            <div class="field">
+              <label class="label">
+                {% if ui_lang == 'ru' %}Целевая аудитория{% else %}Target Audience{% endif %}
+              </label>
+              {{ form.target_audience }}
+            </div>
+          </div>
+        </section>
+
+        <section class="formSection">
+          <div class="formSection__header">
+            <h3 class="formSection__title">
+              {% if ui_lang == 'ru' %}Локация{% else %}Location{% endif %}
+            </h3>
+            <p class="formSection__hint">
+              {% if ui_lang == 'ru' %}
+                Укажите рынок, на который ориентирован проект
+              {% else %}
+                Specify the market or location your project targets
+              {% endif %}
+            </p>
+          </div>
+
+          <div class="formGrid formGrid--nested">
+            <div class="field">
+              <label class="label">{% if ui_lang == 'ru' %}Страна{% else %}Country{% endif %}</label>
+              {{ form.country }}
+            </div>
+
+            <div class="field">
+              <label class="label">{% if ui_lang == 'ru' %}Город{% else %}City{% endif %}</label>
+              {{ form.city }}
+            </div>
+          </div>
+        </section>
+
+        <section class="formSection formSection--accent">
+          <div class="formSection__header">
+            <h3 class="formSection__title">
+              {% if ui_lang == 'ru' %}Финансы{% else %}Finance{% endif %}
+            </h3>
+            <p class="formSection__hint">
+              {% if ui_lang == 'ru' %}
+                Эти данные используются для базовой финансовой модели и расчёта ориентировочных показателей
+              {% else %}
+                These values are used for the baseline financial model and estimated metrics
+              {% endif %}
+            </p>
+          </div>
+
+          <div class="formGrid formGrid--nested">
+            <div class="field">
+              <label class="label">{% if ui_lang == 'ru' %}Валюта{% else %}Currency{% endif %}</label>
+              {{ form.currency }}
+              <p class="field__hint">
+                {% if ui_lang == 'ru' %}
+                  Выберите валюту, в которой будут отображаться финансовые показатели
+                {% else %}
+                  Choose the currency for financial values and outputs
+                {% endif %}
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="label">{% if ui_lang == 'ru' %}Бюджет стартапа{% else %}Startup Budget{% endif %}</label>
+              {{ form.startup_budget }}
+            </div>
+
+            <div class="field">
+              <label class="label">
+                {% if ui_lang == 'ru' %}Ожидаемые ежемесячные расходы{% else %}Expected Monthly Expenses{% endif %}
+              </label>
+              {{ form.expected_monthly_expenses }}
+            </div>
+
+            <div class="field field--full">
+              <label class="label">
+                {% if ui_lang == 'ru' %}Предположения по выручке{% else %}Expected Revenue Assumptions{% endif %}
+              </label>
+              {{ form.expected_revenue_assumptions }}
+              <p class="field__hint">
+                {% if ui_lang == 'ru' %}
+                  Можно указать ожидаемую выручку в месяц, средний чек, количество клиентов или любые вводные для оценки дохода
+                {% else %}
+                  You can specify expected monthly revenue, average order value, number of customers, or any assumptions for revenue estimation
+                {% endif %}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="formSection">
+          <div class="formSection__header">
+            <h3 class="formSection__title">
+              {% if ui_lang == 'ru' %}Продукт и модель монетизации{% else %}Product and Monetization{% endif %}
+            </h3>
+            <p class="formSection__hint">
+              {% if ui_lang == 'ru' %}
+                Раскройте, что именно вы продаёте и как бизнес будет зарабатывать
+              {% else %}
+                Explain what exactly you are offering and how the business will make money
+              {% endif %}
+            </p>
+          </div>
+
+          <div class="formGrid formGrid--nested">
+            <div class="field field--full">
+              <label class="label">
+                {% if ui_lang == 'ru' %}Бизнес-модель{% else %}Business Model{% endif %}
+              </label>
+              {{ form.business_model }}
+            </div>
+
+            <div class="field field--full">
+              <label class="label">
+                {% if ui_lang == 'ru' %}Описание продукта или услуги{% else %}Product or Service Description{% endif %}
+              </label>
+              {{ form.product_service_description }}
+            </div>
+
+            <div class="field field--full">
+              <label class="label">
+                {% if ui_lang == 'ru' %}Шаблон типа плана{% else %}Plan Type Template{% endif %}
+              </label>
+              {{ form.plan_type }}
+              <p class="field__hint">
+                {% if ui_lang == 'ru' %}
+                  Выберите шаблон, который ближе всего к вашему формату бизнеса
+                {% else %}
+                  Choose the template that best matches your business format
+                {% endif %}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="formSection">
+          <div class="formSection__header">
+            <h3 class="formSection__title">
+              {% if ui_lang == 'ru' %}Дополнительная информация{% else %}Additional Information{% endif %}
+            </h3>
+            <p class="formSection__hint">
+              {% if ui_lang == 'ru' %}
+                Всё, что может помочь улучшить итоговый результат
+              {% else %}
+                Any extra details that may improve the final result
+              {% endif %}
+            </p>
+          </div>
+
+          <div class="formGrid formGrid--nested">
+            <div class="field field--full">
+              <label class="label">{% if ui_lang == 'ru' %}Заметки{% else %}Notes{% endif %}</label>
+              {{ form.notes }}
+            </div>
+          </div>
+        </section>
+
+        <div class="formActions">
+          <button
+            type="submit"
+            name="action"
+            value="save_draft"
+            class="btn btn--secondary btn--lg"
+          >
+            {% if ui_lang == 'ru' %}Сохранить как черновик{% else %}Save as Draft{% endif %}
+          </button>
+
+          <button
+            type="submit"
+            name="action"
+            value="generate"
+            class="btn btn--primary btn--lg"
+          >
+            {% if ui_lang == 'ru' %}Создать и сгенерировать{% else %}Create & Generate{% endif %}
+          </button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+{% endblock %}
+

@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  {% if ui_lang == 'ru' %}Результат | AI Business Plan Generator{% else %}Result | AI Business Plan Generator{% endif %}
+{% endblock %}
+
+{% block content %}
+  <div class="page page--result">
+    <div class="card resultHero">
+      <div class="resultHero__top">
+        <h1 class="resultHero__title">{{ project.title }}</h1>
+        <div class="resultMeta muted">
+          <span>
+            {% if ui_lang == 'ru' %}Статус{% else %}Status{% endif %}:
+            <span class="status status--{{ version.status }}">
+              {% if ui_lang == 'ru' %}
+                {% if version.status == 'pending' %}В ожидании{% elif version.status == 'generating' %}Генерируется{% elif version.status == 'completed' %}Завершено{% else %}Ошибка{% endif %}
+              {% else %}
+                {{ version.status|capfirst }}
+              {% endif %}
+            </span>
+          </span>
+          <span class="resultMeta__sep" aria-hidden="true">·</span>
+          <span>{% if ui_lang == 'ru' %}Язык{% else %}Language{% endif %}: {{ version.language|upper }}</span>
+          <span class="resultMeta__sep" aria-hidden="true">·</span>
+          <span>{% if ui_lang == 'ru' %}Создан{% else %}Created{% endif %}: {{ version.created_at|date:"Y-m-d H:i" }}</span>
+        </div>
+      </div>
+
+      <div class="resultHero__actions">
+        <div class="field field--inline">
+          <label class="label" for="versionSelector">{% if ui_lang == 'ru' %}Версия{% else %}Version{% endif %}</label>
+          <select
+            class="input"
+            id="versionSelector"
+            data-project-id="{{ project.id }}"
+            data-base-url="{% url 'project_result' project.id version.id %}"
+          >
+            {% for v in versions %}
+              <option value="{% url 'project_result' project.id v.id %}" {% if v.id == version.id %}selected{% endif %}>
+                Version {{ v.version_number }} ({{ v.created_at|date:"Y-m-d H:i" }})
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="actionsRow">
+          {% if generated_file %}
+            <a class="btn btn--secondary" href="{% url 'download_pdf' project.id version.id %}">
+              {% if ui_lang == 'ru' %}Скачать PDF{% else %}Download PDF{% endif %}
+            </a>
+          {% else %}
+            <button class="btn btn--secondary" type="button" disabled>
+              {% if ui_lang == 'ru' %}PDF недоступен{% else %}PDF unavailable{% endif %}
+            </button>
+          {% endif %}
+
+          <form method="post" action="{% url 'regenerate_project_version' project.id version.id %}" class="inlineForm">
+            {% csrf_token %}
+            <button class="btn btn--primary" type="submit">
+              {% if ui_lang == 'ru' %}Сгенерировать снова{% else %}Regenerate{% endif %}
+            </button>
+          </form>
+
+          <a class="btn btn--ghost" href="{% url 'my_projects' %}">
+            {% if ui_lang == 'ru' %}Назад к проектам{% else %}Back to Projects{% endif %}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {% if version.status != 'completed' %}
+      <div class="card">
+        <div class="card__title">
+          {% if ui_lang == 'ru' %}Генерация продолжается{% else %}Generation in progress{% endif %}
+        </div>
+        <div class="muted">
+          {% if ui_lang == 'ru' %}Мы покажем готовый бизнес-план здесь, как только он будет готов.{% else %}We will show the generated plan here as soon as it’s ready.{% endif %}
+        </div>
+        <div class="mt16">
+          <a class="btn btn--primary" href="{% url 'generation_status' project.id %}">
+            {% if ui_lang == 'ru' %}Открыть страницу статуса{% else %}Open Status Page{% endif %}
+          </a>
+        </div>
+      </div>
+    {% else %}
+      <div class="summary2 result-summary" aria-label="{% if ui_lang == 'ru' %}Финансы{% else %}Financial summary{% endif %}">
+        <div class="summaryCard">
+          <div class="summaryCard__label">
+            {% if version.language == 'ru' %}Стартовый бюджет{% else %}Startup Budget{% endif %}
+          </div>
+          <div class="summaryCard__value">{{ financial_model.startup_budget }}</div>
+        </div>
+        <div class="summaryCard">
+          <div class="summaryCard__label">
+            {% if version.language == 'ru' %}Ежемесячные расходы{% else %}Monthly Expenses{% endif %}
+          </div>
+          <div class="summaryCard__value">{{ financial_model.expected_monthly_expenses }}</div>
+        </div>
+        <div class="summaryCard">
+          <div class="summaryCard__label">
+            {% if version.language == 'ru' %}Ожидаемая выручка в месяц{% else %}Expected Monthly Revenue{% endif %}
+          </div>
+          <div class="summaryCard__value">{{ financial_model.estimated_monthly_revenue }}</div>
+        </div>
+        <div class="summaryCard">
+          <div class="summaryCard__label">
+            {% if version.language == 'ru' %}Валовая маржа{% else %}Gross Margin{% endif %}
+          </div>
+          <div class="summaryCard__value">{{ financial_model.gross_margin_percent }}%</div>
+        </div>
+      </div>
+
+      <div class="planSections">
+        <section class="planSection">
+          <h2 class="planSection__title">
+            {% if version.language == 'ru' %}Краткое резюме{% else %}Executive Summary{% endif %}
+          </h2>
+          <div class="prose">{{ business_plan.executive_summary|linebreaks }}</div>
+        </section>
+        <section class="planSection">
+          <h2 class="planSection__title">
+            {% if version.language == 'ru' %}Анализ рынка{% else %}Market Analysis{% endif %}
+          </h2>
+          <div class="prose">{{ business_plan.market_analysis|linebreaks }}</div>
+        </section>
+        <section class="planSection">
+          <h2 class="planSection__title">
+            {% if version.language == 'ru' %}Описание продукта/услуги{% else %}Product/Service Description{% endif %}
+          </h2>
+          <div class="prose">{{ business_plan.product_service_description|linebreaks }}</div>
+        </section>
+        <section class="planSection">
+          <h2 class="planSection__title">
+            {% if version.language == 'ru' %}Маркетинговая стратегия{% else %}Marketing Strategy{% endif %}
+          </h2>
+          <div class="prose">{{ business_plan.marketing_strategy|linebreaks }}</div>
+        </section>
+        <section class="planSection">
+          <h2 class="planSection__title">
+            {% if version.language == 'ru' %}Операционный план{% else %}Operations Plan{% endif %}
+          </h2>
+          <div class="prose">{{ business_plan.operations_plan|linebreaks }}</div>
+        </section>
+        <section class="planSection">
+          <h2 class="planSection__title">
+            {% if version.language == 'ru' %}Финансовый план{% else %}Financial Plan{% endif %}
+          </h2>
+          <div class="prose">{{ business_plan.financial_plan|linebreaks }}</div>
+        </section>
+        <section class="planSection">
+          <h2 class="planSection__title">
+            {% if version.language == 'ru' %}Анализ рисков{% else %}Risk Analysis{% endif %}
+          </h2>
+          <div class="prose">{{ business_plan.risk_analysis|linebreaks }}</div>
+        </section>
+        <section class="planSection">
+          <h2 class="planSection__title">
+            {% if version.language == 'ru' %}Заключение{% else %}Conclusion{% endif %}
+          </h2>
+          <div class="prose">{{ business_plan.conclusion|linebreaks }}</div>
+        </section>
+
+        {% if business_plan.full_text and not business_plan.market_analysis and not business_plan.marketing_strategy %}
+          <section class="planSection">
+            <h2 class="planSection__title">
+              {% if version.language == 'ru' %}Полный текст плана{% else %}Full Plan Text{% endif %}
+            </h2>
+            <div class="prose">{{ business_plan.full_text|linebreaks }}</div>
+          </section>
+        {% endif %}
+      </div>
+
+      <div class="card mt24">
+        <div class="card__title">
+          {% if ui_lang == 'ru' %}История версий{% else %}Version history{% endif %}
+        </div>
+        <div class="historyList historyList--compact">
+          {% for v in versions %}
+            <a class="historyItem" href="{% url 'project_result' project.id v.id %}">
+              <div>
+                <div class="historyItem__title">Version {{ v.version_number }}</div>
+                <div class="muted small">{{ v.created_at|date:"Y-m-d H:i" }}</div>
+              </div>
+              <div class="status status--{{ v.status }}">{{ v.status|capfirst }}</div>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

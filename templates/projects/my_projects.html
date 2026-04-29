@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  {% if ui_lang == 'ru' %}Мои проекты | AI Business Plan Generator{% else %}My Projects | AI Business Plan Generator{% endif %}
+{% endblock %}
+
+{% block content %}
+  <div class="page page--dashboard">
+    <header class="page__header">
+      <h1 class="page__title">
+        {% if ui_lang == 'ru' %}Мои проекты{% else %}My Projects{% endif %}
+      </h1>
+      <p class="muted">
+        {% if ui_lang == 'ru' %}Поиск, фильтр и открытие сгенерированных версий.{% else %}Search, filter, and open generated versions.{% endif %}
+      </p>
+      <div class="page__actions">
+        <a class="btn btn--primary btn--lg" href="{% url 'create_new_plan' %}">
+          {% if ui_lang == 'ru' %}Создать новый план{% else %}Create New Plan{% endif %}
+        </a>
+      </div>
+    </header>
+
+    <div class="card filter-toolbar toolbar">
+      <form method="get" class="toolbar__form">
+        <input
+          class="input"
+          type="text"
+          name="q"
+          value="{{ q }}"
+          placeholder="{% if ui_lang == 'ru' %}Поиск по названию проекта...{% else %}Search by project title...{% endif %}"
+        />
+        <select class="input" name="status">
+          <option value="">{% if ui_lang == 'ru' %}Все статусы{% else %}All statuses{% endif %}</option>
+          {% for s in status_options %}
+            <option value="{{ s }}" {% if status == s %}selected{% endif %}>
+              {% if ui_lang == 'ru' %}
+                {% if s == 'pending' %}В ожидании{% elif s == 'generating' %}Генерируется{% elif s == 'completed' %}Завершено{% elif s == 'draft' %}Черновик{% else %}Ошибка{% endif %}
+              {% else %}
+                {{ s|capfirst }}
+              {% endif %}
+            </option>
+          {% endfor %}
+        </select>
+        <button class="btn btn--secondary" type="submit">
+          {% if ui_lang == 'ru' %}Фильтр{% else %}Filter{% endif %}
+        </button>
+      </form>
+    </div>
+
+    {% for project in projects %}
+      <article class="card card--project">
+        <div class="cardTop">
+          <div>
+            <div class="card__title">{{ project.title }}</div>
+            <div class="muted small">{{ project.short_description|truncatechars:120|default:"—" }}</div>
+          </div>
+
+          <div class="status status--{{ project.status }}">
+            {% if project.status == 'draft' %}
+              {% if ui_lang == 'ru' %}Черновик{% else %}Draft{% endif %}
+            {% elif project.status == 'pending' %}
+              {% if ui_lang == 'ru' %}В ожидании{% else %}Pending{% endif %}
+            {% elif project.status == 'generating' %}
+              {% if ui_lang == 'ru' %}Генерируется{% else %}Generating{% endif %}
+            {% elif project.status == 'completed' %}
+              {% if ui_lang == 'ru' %}Завершено{% else %}Completed{% endif %}
+            {% else %}
+              {% if ui_lang == 'ru' %}Ошибка{% else %}Failed{% endif %}
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="metaRow">
+          <div class="metaItem">
+            {% if ui_lang == 'ru' %}Дата{% else %}Date{% endif %}: {{ project.created_at|date:"Y-m-d" }}
+          </div>
+          <div class="metaItem">
+            {% if ui_lang == 'ru' %}Язык{% else %}Language{% endif %}: {{ project.language|upper }}
+          </div>
+        </div>
+
+<div class="cardActions">
+  {% if project.status == 'draft' %}
+    <a class="btn btn--primary" href="{% url 'create_new_plan' %}?edit={{ project.id }}">
+      {% if ui_lang == 'ru' %}Продолжить редактирование{% else %}Continue editing{% endif %}
+    </a>
+
+  {% elif project.status == 'completed' %}
+    <a class="btn btn--primary" href="{% url 'project_result' project.id project.get_latest_version.id %}">
+      {% if ui_lang == 'ru' %}Открыть{% else %}Open{% endif %}
+    </a>
+    <a class="btn btn--secondary" href="{% url 'download_pdf' project.id project.get_latest_version.id %}">
+      {% if ui_lang == 'ru' %}Скачать PDF{% else %}Download PDF{% endif %}
+    </a>
+
+  {% else %}
+    <a class="btn btn--primary" href="{% url 'generation_status' project.id %}">
+      {% if ui_lang == 'ru' %}Открыть статус{% else %}Open Status{% endif %}
+    </a>
+  {% endif %}
+
+  <form method="post" action="{% url 'delete_project' project.id %}" class="inlineForm">
+    {% csrf_token %}
+    <button
+      type="submit"
+      class="btn btn--danger"
+      onclick="return confirm('{% if ui_lang == 'ru' %}Удалить этот бизнес-план без возможности восстановления?{% else %}Delete this business plan permanently?{% endif %}')"
+    >
+      {% if ui_lang == 'ru' %}Удалить{% else %}Delete{% endif %}
+    </button>
+  </form>
+</div>
+      </article>
+    {% empty %}
+      <p class="muted">
+        {% if ui_lang == 'ru' %}Пока нет проектов{% else %}No projects yet{% endif %}
+      </p>
+    {% endfor %}
+
+  </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  {% if ui_lang == 'ru' %}Вход | AI Business Plan Generator{% else %}Log In | AI Business Plan Generator{% endif %}
+{% endblock %}
+
+{% block content %}
+  <div class="auth">
+    <div class="auth__card">
+      <h1 class="auth__title">{% if ui_lang == 'ru' %}Войти{% else %}Log in{% endif %}</h1>
+      <p class="muted">
+        {% if ui_lang == 'ru' %}С возвращением. Сгенерируйте следующий план.{% else %}Welcome back. Generate your next plan.{% endif %}
+      </p>
+
+      <form method="post" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn--primary" type="submit">
+          {% if ui_lang == 'ru' %}Войти{% else %}Log In{% endif %}
+        </button>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+

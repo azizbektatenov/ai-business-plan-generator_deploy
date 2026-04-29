@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "AI Business Plan Generator" %}{% endblock %}
+
+{% block content %}
+  <div class="page page--marketing">
+    <section class="mktHero">
+      <div class="mktHero__grid">
+        <div class="mktHero__left">
+          <div class="mktHero__kicker">
+            {% trans "Business planning workspace" %}
+          </div>
+          <h1 class="mktHero__title">
+            {% blocktrans trimmed %}
+              Turn your idea into a clear, investor-ready business plan
+            {% endblocktrans %}
+          </h1>
+          <p class="mktHero__subtitle">
+            {% blocktrans trimmed %}
+              Answer a guided questionnaire and get a structured business plan with financial estimates you can refine, share, and export—without juggling documents across tools.
+            {% endblocktrans %}
+          </p>
+
+          <div class="mktHero__cta">
+            {% if user.is_authenticated %}
+              <a class="btn btn--primary btn--lg" href="{% url 'create_new_plan' %}">
+                {% trans "Create a plan" %}
+              </a>
+              <a class="btn btn--secondary btn--lg" href="{% url 'my_projects' %}">
+                {% trans "View projects" %}
+              </a>
+            {% else %}
+              <a class="btn btn--primary btn--lg" href="{% url 'register' %}">
+                {% trans "Create a plan" %}
+              </a>
+              <a class="btn btn--secondary btn--lg" href="{% url 'login' %}">
+                {% trans "Log in" %}
+              </a>
+            {% endif %}
+          </div>
+
+          <div class="mktHero__trust">
+            <span class="mktChip">{% trans "Fast setup" %}</span>
+            <span class="mktChip">{% trans "Structured output" %}</span>
+            <span class="mktChip">{% trans "PDF export" %}</span>
+          </div>
+        </div>
+
+        <div class="mktHero__right">
+          <div class="mockApp">
+            <div class="mockApp__top">
+              <div class="mockApp__dot mockApp__dot--1"></div>
+              <div class="mockApp__dot mockApp__dot--2"></div>
+              <div class="mockApp__dot mockApp__dot--3"></div>
+            </div>
+            <div class="mockApp__body">
+              <div class="mockApp__label">
+                {% trans "Your business plan" %}
+              </div>
+              <div class="mockApp__bar">
+                <span style="width: 62%"></span>
+              </div>
+              <div class="mockApp__rows">
+                <div class="mockRow"></div>
+                <div class="mockRow mockRow--short"></div>
+                <div class="mockRow"></div>
+                <div class="mockRow mockRow--short"></div>
+              </div>
+              <div class="mockApp__badge">
+                {% trans "Ready to export" %}
+              </div>
+            </div>
+          </div>
+
+          <div class="mktSteps">
+            <div class="mktSteps__title">{% trans "How it works" %}</div>
+            <ol class="mktSteps__list">
+              <li class="mktStep">
+                <div class="mktStep__num">1</div>
+                <div class="mktStep__content">
+                  <b>{% trans "Describe your idea" %}</b>
+                  <div class="muted">
+                    {% blocktrans trimmed %}
+                      Share what you are building, who it is for, and how you plan to grow—using one simple flow.
+                    {% endblocktrans %}
+                  </div>
+                </div>
+              </li>
+              <li class="mktStep">
+                <div class="mktStep__num">2</div>
+                <div class="mktStep__content">
+                  <b>{% trans "Generate your plan" %}</b>
+                  <div class="muted">
+                    {% blocktrans trimmed %}
+                      Receive a structured plan with clear sections you can revisit and update as your idea evolves.
+                    {% endblocktrans %}
+                  </div>
+                </div>
+              </li>
+              <li class="mktStep">
+                <div class="mktStep__num">3</div>
+                <div class="mktStep__content">
+                  <b>{% trans "Save and export" %}</b>
+                  <div class="muted">
+                    {% blocktrans trimmed %}
+                      Keep versions in one workspace and export a polished PDF when you are ready to share.
+                    {% endblocktrans %}
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mktSection">
+      <div class="mktSection__head">
+        <h2 class="mktSection__title">{% trans "What you get" %}</h2>
+        <p class="mktSection__subtitle">
+          {% blocktrans trimmed %}
+            Everything you need to move from idea to a coherent plan you can act on and present with confidence.
+          {% endblocktrans %}
+        </p>
+      </div>
+
+      <div class="grid3 grid3--marketing">
+        <div class="mktCard">
+          <div class="mktCard__title">{% trans "Structured business plan" %}</div>
+          <div class="muted">
+            {% blocktrans trimmed %}
+              Executive summary, market view, offer, operations, risks, and more—organized so readers can scan and understand quickly.
+            {% endblocktrans %}
+          </div>
+        </div>
+        <div class="mktCard">
+          <div class="mktCard__title">{% trans "Basic financial view" %}</div>
+          <div class="muted">
+            {% blocktrans trimmed %}
+              Simple estimates for budget, costs, and revenue so your plan feels grounded—not just narrative.
+            {% endblocktrans %}
+          </div>
+        </div>
+        <div class="mktCard">
+          <div class="mktCard__title">{% trans "Project history" %}</div>
+          <div class="muted">
+            {% blocktrans trimmed %}
+              Track iterations over time so you can compare versions and pick the best direction forward.
+            {% endblocktrans %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mktSection">
+      <div class="mktSection__head">
+        <h2 class="mktSection__title">{% trans "Who it is for" %}</h2>
+        <p class="mktSection__subtitle">
+          {% blocktrans trimmed %}
+            Whether you are launching something new or refining what you already run, this workspace helps you stay organized.
+          {% endblocktrans %}
+        </p>
+      </div>
+
+      <div class="grid3 grid3--marketing">
+        <div class="mktCard">
+          <div class="mktCard__title">{% trans "Founders" %}</div>
+          <div class="muted">
+            {% blocktrans trimmed %}
+              Clarify your story, align your team, and prepare materials for partners without starting from a blank page every time.
+            {% endblocktrans %}
+          </div>
+        </div>
+        <div class="mktCard">
+          <div class="mktCard__title">{% trans "Students" %}</div>
+          <div class="muted">
+            {% blocktrans trimmed %}
+              Turn coursework and concepts into a professional document that reads like a real business case.
+            {% endblocktrans %}
+          </div>
+        </div>
+        <div class="mktCard">
+          <div class="mktCard__title">{% trans "Small businesses" %}</div>
+          <div class="muted">
+            {% blocktrans trimmed %}
+              Document where you are headed next—pricing, positioning, and priorities—in one place you can revisit quarterly.
+            {% endblocktrans %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mktFinalCta">
+      <div class="mktFinalCta__inner">
+        <div>
+          <div class="mktFinalCta__title">
+            {% blocktrans trimmed %}
+              Start building your first business plan
+            {% endblocktrans %}
+          </div>
+          <div class="mktFinalCta__subtitle muted">
+            {% blocktrans trimmed %}
+              Create a project, generate a plan, and keep everything in one workspace—ready to share when you are.
+            {% endblocktrans %}
+          </div>
+        </div>
+        <div class="mktFinalCta__actions">
+          {% if user.is_authenticated %}
+            <a class="btn btn--primary btn--lg" href="{% url 'create_new_plan' %}">
+              {% trans "Create a plan" %}
+            </a>
+            <a class="btn btn--secondary btn--lg" href="{% url 'my_projects' %}">
+              {% trans "View projects" %}
+            </a>
+          {% else %}
+            <a class="btn btn--primary btn--lg" href="{% url 'register' %}">
+              {% trans "Get started" %}
+            </a>
+            <a class="btn btn--secondary btn--lg" href="{% url 'login' %}">
+              {% trans "Log in" %}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+  </div>
+{% endblock %}
